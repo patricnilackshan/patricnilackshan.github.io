@@ -36,3 +36,28 @@ const headerLogoConatiner = document.querySelector('.header__logo-container')
 headerLogoConatiner.addEventListener('click', () => {
   location.href = 'index.html'
 })
+
+// ---
+// Contact form: open the visitor's email app with the message pre-filled
+// (the site is static on GitHub Pages, so there is no server to post to).
+const contactForm = document.getElementById('contact-form')
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(contactForm)
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    const subject = `Portfolio contact from ${name}`
+    const body = `${message}\n\n${name}\n${email}`
+    window.location.href =
+      'mailto:pnilackshan@gmail.com' +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`
+  })
+}
+
+// Keep the footer year current
+const yearEl = document.getElementById('year')
+if (yearEl) yearEl.textContent = String(new Date().getFullYear())
