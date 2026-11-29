@@ -52,7 +52,7 @@ if (contactForm) {
     const subject = `Portfolio contact from ${name}`
     const body = `${message}\n\n${name}\n${email}`
     window.location.href =
-      'mailto:pnilackshan@gmail.com' +
+      'mailto:nilackshanp@gmail.com' +
       `?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`
   })
