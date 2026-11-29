@@ -71,6 +71,10 @@ patricnilackshan.github.io/
 └── assets/              # favicon, profile and social icons, SVGs, project screenshots
 ```
 
+## Credits
+
+The layout and styles are based on [Dopefolio](https://github.com/rammcodes/Dopefolio) by Ram Maheshwari (MIT License).
+
 ## License
 
 Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
