@@ -22,7 +22,7 @@ A static, dependency-free portfolio site hosted on GitHub Pages. It is written i
 
 - About section covering current work at WSO2, the Digital Transformation internship and a skills list (Java, Python, TypeScript, Go, React, Spring Boot, WSO2 API Manager and Identity Server, OAuth 2.0 and more)
 - About section with a personal summary and a skills list (C++, Docker, Express, Go, React, MySQL, PHP, Python, Tailwind CSS and more)
-- Projects section showcasing UoM DMS Toolkit, a C++ order-matching engine and a bank database management system, each with a screenshot and repository link
+- Projects section showcasing WSO2 People Ops Suite contributions, UoM DMS Toolkit, a bank database management system, Handy and a Windows password security guide, each with an image and link
 - Contact form that opens the visitor's email app with the name, email and message pre-filled (no backend needed on GitHub Pages)
 - Responsive layout with a JavaScript-driven hamburger menu for small screens
 - Smooth in-page scrolling between sections
