@@ -1,0 +1,978 @@
+[
+ {
+  "title": "300 March to Glory",
+  "series": null
+ },
+ {
+  "title": "Air Force Mission",
+  "series": null
+ },
+ {
+  "title": "Alan Wake 2",
+  "series": null
+ },
+ {
+  "title": "Amazing Adventures 3",
+  "series": null
+ },
+ {
+  "title": "The Amazing Spider-Man",
+  "series": "Spider-Man"
+ },
+ {
+  "title": "The Amazing Spider-Man 2",
+  "series": "Spider-Man"
+ },
+ {
+  "title": "Angry Birds",
+  "series": "Angry Birds"
+ },
+ {
+  "title": "Angry Birds Go",
+  "series": "Angry Birds"
+ },
+ {
+  "title": "Assassin’s Creed 1",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed 2",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed 3",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed 4",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Brotherhood",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Mirage",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Origins",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Revelation",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Rogue",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Assassin’s Creed Syndicate",
+  "series": "Assassin’s Creed"
+ },
+ {
+  "title": "Bad Boys 2",
+  "series": null
+ },
+ {
+  "title": "Banana Dash",
+  "series": "Banana Dash"
+ },
+ {
+  "title": "Banana Dash 2",
+  "series": "Banana Dash"
+ },
+ {
+  "title": "Batman Arkham Asylum",
+  "series": "Batman Arkham"
+ },
+ {
+  "title": "Batman Arkham City",
+  "series": "Batman Arkham"
+ },
+ {
+  "title": "Batman Arkham Origins",
+  "series": "Batman Arkham"
+ },
+ {
+  "title": "Battle Los Angeles",
+  "series": null
+ },
+ {
+  "title": "Battlefield 1",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Battlefield 3",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Battlefield 4",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Battlefield 6",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Battlefield Bad Company 2",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Battlefield V",
+  "series": "Battlefield"
+ },
+ {
+  "title": "Ben 10 Codex",
+  "series": "Ben 10"
+ },
+ {
+  "title": "Ben 10 Ultimate Alien Cosmic Destruction",
+  "series": "Ben 10"
+ },
+ {
+  "title": "Bionic Commando",
+  "series": null
+ },
+ {
+  "title": "BioShock Infinite",
+  "series": null
+ },
+ {
+  "title": "Black Myth Wukong",
+  "series": null
+ },
+ {
+  "title": "Bloodshot",
+  "series": null
+ },
+ {
+  "title": "Blur",
+  "series": null
+ },
+ {
+  "title": "Bramble Bound",
+  "series": null
+ },
+ {
+  "title": "Bright Memory Infinite",
+  "series": null
+ },
+ {
+  "title": "Bulletstorm",
+  "series": null
+ },
+ {
+  "title": "Call of Duty",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Advanced Warfare",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Black Ops",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Black Ops 2",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Black Ops 3",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Black Ops 6",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Black Ops Cold War",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Ghosts",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Infinite Warfare",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare 1",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare 2",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare 3",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare I",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare II",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Modern Warfare III",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty Vanguard",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty World at War",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Duty WWII",
+  "series": "Call of Duty"
+ },
+ {
+  "title": "Call of Juarez Bound in Blood",
+  "series": "Call of Juarez"
+ },
+ {
+  "title": "Call of Juarez Gunslinger",
+  "series": "Call of Juarez"
+ },
+ {
+  "title": "Call of Juarez The Cartel",
+  "series": "Call of Juarez"
+ },
+ {
+  "title": "Chained Together",
+  "series": null
+ },
+ {
+  "title": "Chicken Invaders 2",
+  "series": "Chicken Invaders"
+ },
+ {
+  "title": "Chicken Invaders 3",
+  "series": "Chicken Invaders"
+ },
+ {
+  "title": "Chicken Invaders 4",
+  "series": "Chicken Invaders"
+ },
+ {
+  "title": "Chicken Invaders 5",
+  "series": "Chicken Invaders"
+ },
+ {
+  "title": "Clustertruck",
+  "series": null
+ },
+ {
+  "title": "Contra",
+  "series": null
+ },
+ {
+  "title": "Crysis 2",
+  "series": "Crysis"
+ },
+ {
+  "title": "Crysis 3",
+  "series": "Crysis"
+ },
+ {
+  "title": "Crysis Warhead",
+  "series": "Crysis"
+ },
+ {
+  "title": "Cuphead",
+  "series": null
+ },
+ {
+  "title": "Cut the Rope",
+  "series": "Cut the Rope"
+ },
+ {
+  "title": "Cut the Rope 2",
+  "series": "Cut the Rope"
+ },
+ {
+  "title": "Cyberpunk 2077",
+  "series": null
+ },
+ {
+  "title": "Datawing",
+  "series": null
+ },
+ {
+  "title": "Dead Space",
+  "series": "Dead Space"
+ },
+ {
+  "title": "Dead Space 3",
+  "series": "Dead Space"
+ },
+ {
+  "title": "Deadpool",
+  "series": null
+ },
+ {
+  "title": "DiRT 3",
+  "series": "DiRT"
+ },
+ {
+  "title": "DiRT Showdown",
+  "series": "DiRT"
+ },
+ {
+  "title": "Donkey Kong",
+  "series": "Donkey Kong"
+ },
+ {
+  "title": "Donkey Kong Jr.",
+  "series": "Donkey Kong"
+ },
+ {
+  "title": "DOOM Eternal",
+  "series": "DOOM"
+ },
+ {
+  "title": "DOOM The Dark Ages",
+  "series": "DOOM"
+ },
+ {
+  "title": "Dora Fairy Tale Adventure",
+  "series": "Dora"
+ },
+ {
+  "title": "Dora Lost City Adventure",
+  "series": "Dora"
+ },
+ {
+  "title": "Dora Saves the Crystal Kingdom",
+  "series": "Dora"
+ },
+ {
+  "title": "Dora Saves the Snow Princess",
+  "series": "Dora"
+ },
+ {
+  "title": "Dora Swiper’s Big Adventure",
+  "series": "Dora"
+ },
+ {
+  "title": "Driver San Francisco",
+  "series": null
+ },
+ {
+  "title": "Dying Light 2",
+  "series": null
+ },
+ {
+  "title": "Enemy Front",
+  "series": null
+ },
+ {
+  "title": "Far Cry 3",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Far Cry 4",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Far Cry 5",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Far Cry 6",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Far Cry New Dawn",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Far Cry Primal",
+  "series": "Far Cry"
+ },
+ {
+  "title": "Father and Son",
+  "series": null
+ },
+ {
+  "title": "Fly with Rope",
+  "series": null
+ },
+ {
+  "title": "Forza Horizon 4",
+  "series": "Forza Horizon"
+ },
+ {
+  "title": "Forza Horizon 5",
+  "series": "Forza Horizon"
+ },
+ {
+  "title": "Freedom Fighters",
+  "series": null
+ },
+ {
+  "title": "Gangstar New Orleans",
+  "series": null
+ },
+ {
+  "title": "Gears of War",
+  "series": "Gears of War"
+ },
+ {
+  "title": "Gears of War 5",
+  "series": "Gears of War"
+ },
+ {
+  "title": "Ghost of Tsushima",
+  "series": null
+ },
+ {
+  "title": "Ghostrunner",
+  "series": null
+ },
+ {
+  "title": "Ghouls ’n Ghosts",
+  "series": null
+ },
+ {
+  "title": "God of War",
+  "series": "God of War"
+ },
+ {
+  "title": "God of War Ragnarok",
+  "series": "God of War"
+ },
+ {
+  "title": "Grow Home",
+  "series": null
+ },
+ {
+  "title": "GTA III",
+  "series": "Grand Theft Auto"
+ },
+ {
+  "title": "GTA IV",
+  "series": "Grand Theft Auto"
+ },
+ {
+  "title": "GTA San Andreas",
+  "series": "Grand Theft Auto"
+ },
+ {
+  "title": "GTA V",
+  "series": "Grand Theft Auto"
+ },
+ {
+  "title": "GTA Vice City",
+  "series": "Grand Theft Auto"
+ },
+ {
+  "title": "Gun",
+  "series": null
+ },
+ {
+  "title": "Halo",
+  "series": null
+ },
+ {
+  "title": "Heavy Fire Afghanistan",
+  "series": "Heavy Fire"
+ },
+ {
+  "title": "Heavy Fire Shattered Spire",
+  "series": "Heavy Fire"
+ },
+ {
+  "title": "High on Life",
+  "series": null
+ },
+ {
+  "title": "Hitman 4",
+  "series": "Hitman"
+ },
+ {
+  "title": "Hitman 5",
+  "series": "Hitman"
+ },
+ {
+  "title": "Homefront",
+  "series": null
+ },
+ {
+  "title": "Horizon Zero Dawn",
+  "series": null
+ },
+ {
+  "title": "House of the Dead",
+  "series": null
+ },
+ {
+  "title": "Hudson’s Adventure Island",
+  "series": null
+ },
+ {
+  "title": "I Am Alive",
+  "series": null
+ },
+ {
+  "title": "I Am Jesus Christ",
+  "series": null
+ },
+ {
+  "title": "The Incredible Hulk",
+  "series": null
+ },
+ {
+  "title": "Indiana Jones and the Great Circle",
+  "series": null
+ },
+ {
+  "title": "Iron Man",
+  "series": null
+ },
+ {
+  "title": "It Takes Two",
+  "series": null
+ },
+ {
+  "title": "James Bond 007 Blood Stone",
+  "series": "James Bond 007"
+ },
+ {
+  "title": "James Bond 007 Legends",
+  "series": "James Bond 007"
+ },
+ {
+  "title": "James Bond 007 Quantum of Solace",
+  "series": "James Bond 007"
+ },
+ {
+  "title": "Jimmy Neutron Boy Genius",
+  "series": null
+ },
+ {
+  "title": "Jusant",
+  "series": null
+ },
+ {
+  "title": "Kena Bridge of Spirits",
+  "series": null
+ },
+ {
+  "title": "The Last of Us Part I",
+  "series": null
+ },
+ {
+  "title": "Left 4 Dead 2",
+  "series": null
+ },
+ {
+  "title": "Limbo",
+  "series": null
+ },
+ {
+  "title": "LittleBigPlanet",
+  "series": null
+ },
+ {
+  "title": "London 2012",
+  "series": null
+ },
+ {
+  "title": "Lonewolf",
+  "series": null
+ },
+ {
+  "title": "Mad Max",
+  "series": null
+ },
+ {
+  "title": "Mafia II",
+  "series": null
+ },
+ {
+  "title": "Marcus Level",
+  "series": null
+ },
+ {
+  "title": "Marvel’s Avengers",
+  "series": null
+ },
+ {
+  "title": "Marvel’s Guardians of the Galaxy",
+  "series": null
+ },
+ {
+  "title": "Marvel’s Spider-Man 2",
+  "series": "Spider-Man"
+ },
+ {
+  "title": "Marvel’s Spider-Man Remastered",
+  "series": "Spider-Man"
+ },
+ {
+  "title": "Mass Effect 3",
+  "series": null
+ },
+ {
+  "title": "Max Payne 3",
+  "series": null
+ },
+ {
+  "title": "Medal of Honor 2010",
+  "series": "Medal of Honor"
+ },
+ {
+  "title": "Medal of Honor Allied Assault",
+  "series": "Medal of Honor"
+ },
+ {
+  "title": "Medal of Honor Warfighter",
+  "series": "Medal of Honor"
+ },
+ {
+  "title": "Mekorama",
+  "series": null
+ },
+ {
+  "title": "Minecraft",
+  "series": null
+ },
+ {
+  "title": "Minesweeper",
+  "series": null
+ },
+ {
+  "title": "Mirror’s Edge",
+  "series": "Mirror’s Edge"
+ },
+ {
+  "title": "Mirror’s Edge Catalyst",
+  "series": "Mirror’s Edge"
+ },
+ {
+  "title": "Monster Hunt",
+  "series": null
+ },
+ {
+  "title": "Mortal Kombat 11",
+  "series": null
+ },
+ {
+  "title": "Need for Speed Carbon",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Hot Pursuit 2010",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Most Wanted",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Most Wanted 2012",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Payback",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed ProStreet",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Heat",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed The Run",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "Need for Speed Undercover",
+  "series": "Need for Speed"
+ },
+ {
+  "title": "PAYDAY 2",
+  "series": null
+ },
+ {
+  "title": "Peggle Nights",
+  "series": null
+ },
+ {
+  "title": "Polly Wants",
+  "series": null
+ },
+ {
+  "title": "Portal",
+  "series": "Portal"
+ },
+ {
+  "title": "Portal 2",
+  "series": "Portal"
+ },
+ {
+  "title": "Prince of Persia 1",
+  "series": "Prince of Persia"
+ },
+ {
+  "title": "Prince of Persia 2",
+  "series": "Prince of Persia"
+ },
+ {
+  "title": "Prince of Persia 3",
+  "series": "Prince of Persia"
+ },
+ {
+  "title": "Prince of Persia 4",
+  "series": "Prince of Persia"
+ },
+ {
+  "title": "Prince of Persia The Forgotten Sands (PSP)",
+  "series": "Prince of Persia"
+ },
+ {
+  "title": "Project IGI",
+  "series": "Project IGI"
+ },
+ {
+  "title": "Project IGI 2",
+  "series": "Project IGI"
+ },
+ {
+  "title": "Punisher",
+  "series": null
+ },
+ {
+  "title": "RAGE 2",
+  "series": null
+ },
+ {
+  "title": "Rambo The Video Game",
+  "series": null
+ },
+ {
+  "title": "Ratchet & Clank Rift Apart",
+  "series": null
+ },
+ {
+  "title": "Red Dead Redemption 2",
+  "series": null
+ },
+ {
+  "title": "Remember Me",
+  "series": null
+ },
+ {
+  "title": "Resident Evil Village",
+  "series": null
+ },
+ {
+  "title": "Rise of the Tomb Raider",
+  "series": "Tomb Raider"
+ },
+ {
+  "title": "Road Rash",
+  "series": null
+ },
+ {
+  "title": "Saints Row IV",
+  "series": null
+ },
+ {
+  "title": "Serious Sam 3 BFE",
+  "series": null
+ },
+ {
+  "title": "Shadow of the Tomb Raider",
+  "series": "Tomb Raider"
+ },
+ {
+  "title": "Sifu",
+  "series": null
+ },
+ {
+  "title": "Sleeping Dogs",
+  "series": null
+ },
+ {
+  "title": "Sniper Elite V2",
+  "series": null
+ },
+ {
+  "title": "Sniper Ghost Warrior 1",
+  "series": "Sniper Ghost Warrior"
+ },
+ {
+  "title": "Sniper Ghost Warrior 2",
+  "series": "Sniper Ghost Warrior"
+ },
+ {
+  "title": "Spec Ops The Line",
+  "series": null
+ },
+ {
+  "title": "Spider Solitaire",
+  "series": null
+ },
+ {
+  "title": "Split Fiction",
+  "series": null
+ },
+ {
+  "title": "Stray",
+  "series": null
+ },
+ {
+  "title": "Street Fighter II",
+  "series": "Street Fighter"
+ },
+ {
+  "title": "Street Fighter X Tekken",
+  "series": "Street Fighter"
+ },
+ {
+  "title": "Stuart Little",
+  "series": null
+ },
+ {
+  "title": "Super Collapse 3",
+  "series": null
+ },
+ {
+  "title": "Super Mario Bros",
+  "series": null
+ },
+ {
+  "title": "Superhot",
+  "series": null
+ },
+ {
+  "title": "Talking Tom Gold Run",
+  "series": null
+ },
+ {
+  "title": "The Tarzan",
+  "series": null
+ },
+ {
+  "title": "Tentacles Enter The Mind",
+  "series": null
+ },
+ {
+  "title": "Terminator Salvation",
+  "series": null
+ },
+ {
+  "title": "Toby The Secret Mine",
+  "series": null
+ },
+ {
+  "title": "Tom Clancy’s Ghost Recon Future Soldier",
+  "series": null
+ },
+ {
+  "title": "Tom Clancy’s Splinter Cell Blacklist",
+  "series": "Splinter Cell"
+ },
+ {
+  "title": "Tom Clancy’s Splinter Cell Conviction",
+  "series": "Splinter Cell"
+ },
+ {
+  "title": "Tom Clancy’s Splinter Cell Double Agent",
+  "series": "Splinter Cell"
+ },
+ {
+  "title": "Tomb Raider 2013",
+  "series": "Tomb Raider"
+ },
+ {
+  "title": "Tomb Raider Anniversary",
+  "series": "Tomb Raider"
+ },
+ {
+  "title": "Tomb Raider Underworld",
+  "series": "Tomb Raider"
+ },
+ {
+  "title": "Total Overdose",
+  "series": null
+ },
+ {
+  "title": "Toy Story 3 The Video Game",
+  "series": null
+ },
+ {
+  "title": "Trace Effects",
+  "series": null
+ },
+ {
+  "title": "Transformers 2007",
+  "series": "Transformers"
+ },
+ {
+  "title": "Transformers Fall of Cybertron",
+  "series": "Transformers"
+ },
+ {
+  "title": "TRON Evolution",
+  "series": null
+ },
+ {
+  "title": "The Typing of the Dead",
+  "series": null
+ },
+ {
+  "title": "Ultimate Spider-Man",
+  "series": "Spider-Man"
+ },
+ {
+  "title": "Ultra Street Fighter IV",
+  "series": "Street Fighter"
+ },
+ {
+  "title": "Uncharted 4",
+  "series": "Uncharted"
+ },
+ {
+  "title": "Uncharted The Lost Legacy",
+  "series": "Uncharted"
+ },
+ {
+  "title": "Unravel",
+  "series": null
+ },
+ {
+  "title": "WALL-E",
+  "series": null
+ },
+ {
+  "title": "War Dogs Air Combat Flight Simulator WWII",
+  "series": null
+ },
+ {
+  "title": "Watch Dogs",
+  "series": null
+ },
+ {
+  "title": "X-Men Origins Wolverine",
+  "series": null
+ },
+ {
+  "title": "Zuma Deluxe",
+  "series": null
+ }
+]

@@ -1,0 +1,126 @@
+---
+import { stages } from "../data/profile";
+import SectionHead from "./SectionHead.astro";
+const ordered = [...stages].reverse();
+---
+
+<section id="career" class="section wrap" aria-labelledby="career-title">
+  <SectionHead id="career" title="Career" hotkey={1} meta={`${stages.length} stages`} />
+  <ol class="log">
+    {
+      ordered.map((s) => (
+        <li id={`stage-${s.id}`} class:list={["entry", { current: s.current }]}>
+          <div class="rail" aria-hidden="true"><span class="dot" /></div>
+          <div class="when mono">
+            <span class:list={[{ now: s.current }]}>Stage {s.stage}</span>
+            <span class="muted">{s.period}</span>
+          </div>
+          <div class="body">
+            <h3>{s.org}</h3>
+            <p class="role secondary">{s.role}</p>
+            <ul class="points">
+              {s.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .log {
+    display: grid;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 24px 160px 1fr;
+    gap: 0 24px;
+    padding-bottom: 40px;
+    scroll-margin-top: 32px;
+  }
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+  .rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .rail::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: -40px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .entry:last-child .rail::after {
+    display: none;
+  }
+  .dot {
+    margin-top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--t2);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .current .dot {
+    background: var(--accent);
+  }
+  .when {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding-top: 4px;
+    color: var(--t2);
+  }
+  .now {
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .role {
+    margin-top: 2px;
+  }
+  .points {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+    color: var(--t2);
+    max-width: 44rem;
+  }
+  .points li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 1px;
+    background: var(--t3);
+  }
+  @media (max-width: 720px) {
+    .entry {
+      grid-template-columns: 24px 1fr;
+    }
+    .when {
+      grid-column: 2;
+      display: flex;
+      gap: 12px;
+      padding: 0 0 8px;
+    }
+    .body {
+      grid-column: 2;
+    }
+    .rail {
+      grid-row: span 2;
+    }
+  }
+</style>

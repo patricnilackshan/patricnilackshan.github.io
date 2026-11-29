@@ -1,0 +1,255 @@
+---
+import { stages } from "../data/profile";
+
+const W = 640;
+const H = 420;
+
+// Terrain contours, drawn once at build time from a few fixed hills.
+const hills = [
+  { x: 150, y: 120, r: 26, levels: 6, a: 0.4, b: 1.7 },
+  { x: 470, y: 330, r: 22, levels: 7, a: 2.1, b: 0.6 },
+  { x: 560, y: 60, r: 20, levels: 4, a: 1.2, b: 2.9 },
+];
+
+const contour = (cx: number, cy: number, radius: number, a: number, b: number) => {
+  const points: string[] = [];
+  const steps = 72;
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2;
+    const r = radius * (1 + 0.14 * Math.sin(3 * t + a) + 0.08 * Math.sin(5 * t + b));
+    points.push(`${(cx + r * Math.cos(t)).toFixed(1)},${(cy + r * 0.72 * Math.sin(t)).toFixed(1)}`);
+  }
+  return `M${points.join("L")}Z`;
+};
+
+const contours = hills.flatMap((h) =>
+  Array.from({ length: h.levels }, (_, k) => contour(h.x, h.y, h.r * (k + 1), h.a + k * 0.2, h.b - k * 0.15)),
+);
+
+const nodes = [
+  { x: 92, y: 330, lx: 76, ly: 362, anchor: "start" },
+  { x: 236, y: 236, lx: 216, ly: 196, anchor: "end" },
+  { x: 384, y: 286, lx: 404, ly: 306, anchor: "start" },
+  { x: 528, y: 150, lx: 516, ly: 88, anchor: "end" },
+].map((n, i) => ({ ...n, stage: stages[i] }));
+
+const route = nodes
+  .map((n, i) => {
+    if (i === 0) return `M${n.x} ${n.y}`;
+    const p = nodes[i - 1];
+    const mx = (p.x + n.x) / 2;
+    return `C${mx} ${p.y} ${mx} ${n.y} ${n.x} ${n.y}`;
+  })
+  .join(" ");
+
+const last = nodes[nodes.length - 1];
+const current = stages.find((s) => s.current);
+---
+
+<figure class="map" aria-labelledby="map-title">
+  <figcaption class="map-head">
+    <span id="map-title">Career map</span>
+    <span class="mono muted">Stage {current?.stage} of {stages.length}</span>
+  </figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Career stages from University of Moratuwa to WSO2">
+    <g class="terrain" aria-hidden="true">
+      {contours.map((d) => <path d={d} />)}
+    </g>
+    <path class="route" d={route} aria-hidden="true" />
+    <path class="route-next" d={`M${last.x} ${last.y} C${last.x + 40} ${last.y - 10} ${last.x + 50} ${last.y - 60} ${W - 16} 40`} aria-hidden="true" />
+    {
+      nodes.map((n) => (
+        <a href={`#stage-${n.stage.id}`} class:list={["node", { current: n.stage.current }]}>
+          <title>{`Stage ${n.stage.stage}, ${n.stage.org}, ${n.stage.role}, ${n.stage.period}`}</title>
+          {n.stage.current && <circle class="halo" cx={n.x} cy={n.y} r="18" />}
+          <circle class="dot" cx={n.x} cy={n.y} r={n.stage.current ? 8 : 6} />
+          <text x={n.lx} y={n.ly} text-anchor={n.anchor} class="label-stage">{`Stage ${n.stage.stage}`}</text>
+          <text x={n.lx} y={n.ly + 20} text-anchor={n.anchor} class="label-org">{n.stage.org}</text>
+          <text x={n.lx} y={n.ly + 38} text-anchor={n.anchor} class="label-period">{n.stage.period}</text>
+        </a>
+      ))
+    }
+  </svg>
+  <ol class="stage-list" aria-hidden="true">
+    {
+      [...stages].reverse().map((s) => (
+        <li class:list={[{ now: s.current }]}>
+          <span class="mono">Stage {s.stage}</span>
+          <span class="org">{s.org}</span>
+          <span class="mono muted">{s.period}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="legend mono muted" aria-hidden="true">
+    <span><i class="key cleared"></i>Cleared</span>
+    <span><i class="key now"></i>Current</span>
+  </div>
+</figure>
+
+<style>
+  .map {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 20px 20px 16px;
+  }
+
+  .map-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 4px 12px;
+    color: var(--t2);
+    font-size: 14px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .terrain path {
+    fill: none;
+    stroke: var(--t1);
+    stroke-opacity: 0.06;
+    stroke-width: 1;
+  }
+
+  .route {
+    fill: none;
+    stroke: var(--t2);
+    stroke-opacity: 0.55;
+    stroke-width: 2;
+  }
+
+  .route-next {
+    fill: none;
+    stroke: var(--t3);
+    stroke-opacity: 0.5;
+    stroke-width: 1.5;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+  }
+
+  .dot {
+    fill: var(--t2);
+    stroke: var(--card);
+    stroke-width: 3;
+    transition: fill var(--fast) var(--ease);
+  }
+
+  .current .dot {
+    fill: var(--accent);
+  }
+
+  .halo {
+    fill: none;
+    stroke: var(--accent);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+  }
+
+  .node text {
+    transition: fill var(--fast) var(--ease);
+  }
+
+  .label-stage,
+  .label-period {
+    fill: var(--t3);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .label-org {
+    fill: var(--t1);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .current .label-stage {
+    fill: var(--accent);
+  }
+
+  .node:hover .dot,
+  .node:focus-visible .dot {
+    fill: var(--t1);
+  }
+
+  .node.current:hover .dot,
+  .node.current:focus-visible .dot {
+    fill: var(--accent);
+  }
+
+  .node:focus-visible {
+    outline: none;
+  }
+
+  .node:focus-visible .label-org {
+    fill: var(--accent);
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 12px 4px 0;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .key {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .key.cleared {
+    background: var(--t2);
+  }
+
+  .key.now {
+    background: var(--accent);
+  }
+
+  .stage-list {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .node text {
+      display: none;
+    }
+    .stage-list {
+      display: grid;
+      gap: 8px;
+      padding: 12px 4px 0;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+    .stage-list li {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--t3);
+    }
+    .stage-list .org {
+      color: var(--t1);
+      font-size: 14px;
+    }
+    .stage-list .now .mono:first-child {
+      color: var(--accent);
+    }
+    .legend {
+      display: none;
+    }
+  }
+</style>

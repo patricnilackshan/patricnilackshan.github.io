@@ -1,0 +1,202 @@
+---
+import { person, achievements, projects } from "../data/profile";
+import games from "../data/games.json";
+import CareerMap from "./CareerMap.astro";
+
+const menu = [
+  { href: "#career", label: "Continue", meta: "Career" },
+  { href: "#achievements", label: "Achievements", meta: `${achievements.length} unlocked` },
+  { href: "#projects", label: "Projects", meta: `${projects.length} saves` },
+  { href: "#games", label: "Game library", meta: `${games.length} completed` },
+  { href: "#loadout", label: "Loadout", meta: "Skills" },
+  { href: "#contact", label: "Contact", meta: "Email" },
+];
+---
+
+<section id="menu" class="hero wrap" aria-labelledby="hero-title">
+  <div class="intro rise">
+    <h1 id="hero-title">{person.name}</h1>
+    <p class="role">{person.role}</p>
+    <p class="summary">{person.summary}</p>
+
+    <nav aria-label="Main menu">
+      <ol class="menu" data-menu>
+        {
+          menu.map((item, i) => (
+            <li>
+              <a href={item.href} data-menu-item>
+                <span class="kbd" aria-hidden="true">{i + 1}</span>
+                <span class="label">{item.label}</span>
+                <span class="meta mono">{item.meta}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <p class="hints mono muted" aria-hidden="true">
+      <span><span class="kbd">↑</span><span class="kbd">↓</span> Move</span>
+      <span><span class="kbd">Enter</span> Select</span>
+      <span><span class="kbd">Esc</span> Menu</span>
+    </p>
+  </div>
+
+  <div class="visual rise rise-2">
+    <CareerMap />
+  </div>
+</section>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  if (menu) {
+    const items = Array.from(menu.querySelectorAll<HTMLAnchorElement>("[data-menu-item]"));
+    menu.addEventListener("keydown", (event) => {
+      const index = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (index === -1) return;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        items[(index + step + items.length) % items.length].focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: center;
+    min-height: calc(100svh - 64px);
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  h1 {
+    font-size: 64px;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .role {
+    margin-top: 12px;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--accent);
+  }
+
+  .summary {
+    margin-top: 16px;
+    max-width: 36rem;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--t2);
+  }
+
+  .menu {
+    margin-top: 40px;
+    display: grid;
+    gap: 4px;
+    max-width: 28rem;
+  }
+
+  .menu a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-control);
+    border: 1px solid transparent;
+    color: var(--t2);
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  .menu a::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity var(--fast) var(--ease);
+  }
+
+  .menu .label {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .menu .meta {
+    color: var(--t3);
+  }
+
+  .menu a:hover,
+  .menu a:focus-visible {
+    background: var(--raised);
+    border-color: var(--line);
+    color: var(--t1);
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .menu a:hover::before,
+  .menu a:focus-visible::before {
+    opacity: 1;
+  }
+
+  .menu a:hover .kbd,
+  .menu a:focus-visible .kbd {
+    color: var(--t1);
+    border-color: rgba(232, 163, 61, 0.5);
+  }
+
+  .hints {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hints > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      min-height: 0;
+      padding-top: 32px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    h1 {
+      font-size: 40px;
+      letter-spacing: -0.02em;
+    }
+    .role {
+      font-size: 18px;
+    }
+    .summary {
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .hints {
+      display: none;
+    }
+  }
+</style>

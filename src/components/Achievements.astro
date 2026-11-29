@@ -1,0 +1,104 @@
+---
+import { achievements } from "../data/profile";
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+---
+
+<section id="achievements" class="section wrap" aria-labelledby="achievements-title">
+  <SectionHead id="achievements" title="Achievements" hotkey={2} meta={`${achievements.length} unlocked`} />
+  <ul class="grid">
+    {
+      achievements.map((a, i) => {
+        const Tag = a.href ? "a" : "div";
+        return (
+          <li>
+            <Tag class:list={["row", { link: a.href, featured: i === 0 }]} {...(a.href ? { href: a.href, target: "_blank", rel: "noopener" } : {})}>
+              <span class="badge">
+                <Icon name={a.icon} />
+              </span>
+              <span class="text">
+                <span class="title">{a.title}</span>
+                <span class="detail">{a.detail}</span>
+              </span>
+              <span class="when mono">
+                {a.when ?? ""}
+                {a.href && <Icon name="arrow" size={16} />}
+              </span>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    height: 100%;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease);
+  }
+  .link:hover {
+    background: var(--raised);
+    border-color: var(--line-strong);
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    color: var(--t2);
+  }
+  .featured .badge {
+    color: var(--accent);
+    border-color: rgba(232, 163, 61, 0.35);
+  }
+  .text {
+    display: grid;
+    gap: 4px;
+    padding-top: 2px;
+  }
+  .title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+  }
+  .detail {
+    color: var(--t2);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .when {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--t3);
+    padding-top: 4px;
+    white-space: nowrap;
+  }
+  .link:hover .when {
+    color: var(--t1);
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

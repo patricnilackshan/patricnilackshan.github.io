@@ -1,0 +1,38 @@
+---
+import { Trophy, Award, Medal, FileText, Flag, GraduationCap, Gamepad2, Timer, Calculator, ArrowUpRight, Search, Mail } from "lucide-static";
+
+const icons = {
+  trophy: Trophy,
+  award: Award,
+  medal: Medal,
+  paper: FileText,
+  flag: Flag,
+  cap: GraduationCap,
+  gamepad: Gamepad2,
+  timer: Timer,
+  calc: Calculator,
+  arrow: ArrowUpRight,
+  search: Search,
+  mail: Mail,
+} as const;
+
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+const svg = icons[name].replace(/width="24"/, `width="${size}"`).replace(/height="24"/, `height="${size}"`);
+---
+
+<span class="icon" aria-hidden="true" set:html={svg} />
+
+<style>
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .icon :global(svg) {
+    stroke-width: 1.5;
+  }
+</style>

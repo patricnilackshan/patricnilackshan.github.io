@@ -1,0 +1,146 @@
+---
+import { projects } from "../data/profile";
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+
+const [first, ...rest] = projects;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section id="projects" class="section wrap" aria-labelledby="projects-title">
+  <SectionHead id="projects" title="Projects" hotkey={3} meta={`${projects.length} save slots`} />
+
+  <article class="slot featured">
+    <a class="shot" href={first.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src={first.image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    </a>
+    <div class="info">
+      <p class="mono slot-meta"><span>Slot {pad(first.slot)}</span>{first.period && <span class="muted">{first.period}</span>}</p>
+      <h3>{first.title}</h3>
+      <p class="summary">{first.summary}</p>
+      <p class="mono stack">{first.stack.join("  ")}</p>
+      <a class="open" href={first.href} target="_blank" rel="noopener">{first.linkLabel}<Icon name="arrow" size={16} /></a>
+    </div>
+  </article>
+
+  <div class="grid">
+    {
+      rest.map((p) => (
+        <article class="slot">
+          <a class="shot" href={p.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src={p.image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+          </a>
+          <div class="info">
+            <p class="mono slot-meta">
+              <span>Slot {pad(p.slot)}</span>
+              {p.period && <span class="muted">{p.period}</span>}
+            </p>
+            <h3>{p.title}</h3>
+            <p class="summary">{p.summary}</p>
+            <p class="mono stack">{p.stack.join("  ")}</p>
+            <a class="open" href={p.href} target="_blank" rel="noopener">
+              {p.linkLabel}
+              <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .slot {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 8px;
+    display: grid;
+    transition: border-color var(--fast) var(--ease);
+  }
+  .slot:hover {
+    border-color: var(--line-strong);
+  }
+  .featured {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .shot {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    aspect-ratio: 16 / 9;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 12px;
+  }
+  .featured .info {
+    padding: 20px 20px 16px 24px;
+    justify-content: center;
+  }
+  .slot-meta {
+    display: flex;
+    gap: 12px;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .featured h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .summary {
+    color: var(--t2);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .stack {
+    color: var(--t3);
+    white-space: pre-wrap;
+    margin-top: 4px;
+  }
+  .open {
+    margin-top: auto;
+    padding-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t1);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color var(--fast) var(--ease);
+  }
+  .open:hover {
+    border-color: var(--accent);
+  }
+  @media (max-width: 900px) {
+    .featured,
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .featured .info {
+      padding: 16px 16px 12px;
+    }
+  }
+</style>

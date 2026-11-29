@@ -1,0 +1,76 @@
+---
+import { loadout, certifications } from "../data/profile";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section id="loadout" class="section wrap" aria-labelledby="loadout-title">
+  <SectionHead id="loadout" title="Loadout" hotkey={5} meta="Tools I use" />
+  <dl class="groups">
+    {
+      loadout.map((g) => (
+        <div class="group">
+          <dt class="mono muted">{g.group}</dt>
+          <dd>
+            <ul>
+              {g.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="certs">
+    <span class="mono muted">Certifications</span>
+    <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .groups {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .group {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+  dd {
+    margin: 0;
+  }
+  dd ul {
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--t1);
+  }
+  .certs {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--t2);
+  }
+  .certs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  @media (max-width: 960px) {
+    .groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+</style>

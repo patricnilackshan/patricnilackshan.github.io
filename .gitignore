@@ -1,16 +1,10 @@
-# Sass
-.sass-cache/
-*.css.map
-
-# Dependencies (if tooling is added later)
 node_modules/
-
-# Environment
+dist/
+.astro/
+.DS_Store
 .env
 .env.*
-
-# Editor / OS
-.vscode/
+!.env.example
 .idea/
-*.swp
-.DS_Store
+.vscode/
+*.log

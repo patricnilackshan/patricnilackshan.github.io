@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import TopBar from "../components/TopBar.astro";
+import Hero from "../components/Hero.astro";
+import Career from "../components/Career.astro";
+import Achievements from "../components/Achievements.astro";
+import Projects from "../components/Projects.astro";
+import Games from "../components/Games.astro";
+import Loadout from "../components/Loadout.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { person } from "../data/profile";
+---
+
+<Base
+  title={`${person.name}, ${person.role}`}
+  description="Customer Success Engineer at WSO2 working with API management, identity and security. Career, projects, achievements and a library of completed games."
+>
+  <TopBar />
+  <main id="main">
+    <Hero />
+    <Career />
+    <Achievements />
+    <Projects />
+    <Games />
+    <Loadout />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

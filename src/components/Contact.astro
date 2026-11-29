@@ -1,0 +1,52 @@
+---
+import { person } from "../data/profile";
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+---
+
+<section id="contact" class="section wrap" aria-labelledby="contact-title">
+  <SectionHead id="contact" title="Contact" hotkey={6} />
+  <div class="card">
+    <div>
+      <p class="lead">Email is the quickest way to reach me</p>
+      <p class="secondary">I am happy to talk about security, identity and access management, backend work, or which game to play next.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href={`mailto:${person.email}`}><Icon name="mail" size={18} />{person.email}</a>
+      {person.links.map((l) => <a class="btn btn-secondary" href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+  }
+  .lead {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+  }
+  .card p.secondary {
+    margin-top: 8px;
+    max-width: 36rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 860px) {
+    .card {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+  }
+</style>

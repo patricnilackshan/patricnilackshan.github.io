@@ -1,0 +1,68 @@
+---
+import { person } from "../data/profile";
+---
+
+<header class="bar wrap">
+  <a class="wordmark" href="#menu" aria-label={`${person.name}, back to menu`}>
+    <span class="glyph" aria-hidden="true">PN</span>
+    <span>{person.name}</span>
+  </a>
+  <nav class="links" aria-label="Elsewhere">
+    {person.links.map((l) => <a href={l.href} rel="me noopener" target="_blank">{l.label}</a>)}
+    <a class="btn btn-secondary small" href={`mailto:${person.email}`}>Email</a>
+  </nav>
+</header>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .glyph {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+    color: var(--t2);
+  }
+  .links > a:not(.btn) {
+    transition: color var(--fast) var(--ease);
+  }
+  .links > a:not(.btn):hover {
+    color: var(--t1);
+  }
+  .small {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  @media (max-width: 720px) {
+    .wordmark span:last-child {
+      display: none;
+    }
+    .links {
+      gap: 16px;
+    }
+  }
+</style>

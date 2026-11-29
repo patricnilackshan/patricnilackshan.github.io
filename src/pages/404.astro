@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Level not found" description="This page does not exist.">
+  <main id="main" class="wrap lost">
+    <p class="mono muted">Error 404</p>
+    <h1>Level not found</h1>
+    <p class="secondary">This page does not exist or has moved.</p>
+    <a class="btn btn-primary" href="/"><span class="kbd" aria-hidden="true">Esc</span>Back to menu</a>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 16px;
+  }
+  h1 {
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .btn {
+    margin-top: 16px;
+  }
+</style>

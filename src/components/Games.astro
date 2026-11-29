@@ -1,0 +1,294 @@
+---
+import games from "../data/games.json";
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+
+type Game = { title: string; series: string | null };
+const list = games as Game[];
+
+const counts = new Map<string, number>();
+for (const g of list) if (g.series) counts.set(g.series, (counts.get(g.series) ?? 0) + 1);
+const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+const max = top[0]?.[1] ?? 1;
+const PREVIEW = 48;
+---
+
+<section id="games" class="section wrap" aria-labelledby="games-title">
+  <SectionHead id="games" title="Game library" hotkey={4} meta="Every game I have finished" />
+
+  <div class="overview">
+    <div class="total">
+      <p class="figure">{list.length}</p>
+      <p class="secondary">games played to the end, from Contra and Road Rash to Black Myth Wukong and Split Fiction</p>
+    </div>
+
+    <div class="series">
+      <p class="mono muted series-head">Most completed series</p>
+      <ol>
+        {
+          top.map(([name, n], i) => (
+            <li>
+              <button type="button" class="series-row" data-series={name} aria-label={`Show ${n} ${name} games`}>
+                <span class="name">{name}</span>
+                <span class="bar" aria-hidden="true">
+                  <span class:list={["fill", { lead: i === 0 }]} style={`width:${(n / max) * 100}%`} />
+                </span>
+                <span class="n mono">{n}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <div class="library">
+    <div class="tools">
+      <label class="search">
+        <Icon name="search" size={16} />
+        <span class="visually-hidden">Search games</span>
+        <input id="game-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" />
+        <span class="kbd" aria-hidden="true">/</span>
+      </label>
+      <p class="mono muted" aria-live="polite"><span data-count>{list.length}</span> of {list.length}</p>
+    </div>
+    <ul class="titles" data-titles>
+      {list.map((g, i) => <li data-series={g.series ?? ""} class:list={[{ extra: i >= PREVIEW }]}>{g.title}</li>)}
+    </ul>
+    <p class="empty secondary" data-empty hidden>No games match that search</p>
+    <button type="button" class="more" data-more aria-expanded="false">Show all {list.length}</button>
+  </div>
+</section>
+
+<script>
+  const input = document.getElementById("game-search") as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>("[data-titles] li"));
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "").replace(/\s+/g, " ").trim();
+
+  const titles = document.querySelector<HTMLElement>("[data-titles]");
+  const more = document.querySelector<HTMLButtonElement>("[data-more]");
+
+  more?.addEventListener("click", () => {
+    const open = titles?.classList.toggle("expanded") ?? false;
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show fewer" : `Show all ${items.length}`;
+    if (!open) titles?.scrollIntoView({ block: "start" });
+  });
+
+  const apply = (query: string) => {
+    const q = norm(query);
+    titles?.classList.toggle("searching", q.length > 0);
+    if (more) more.hidden = q.length > 0;
+    let shown = 0;
+    for (const li of items) {
+      const match = !q || norm(li.textContent ?? "").includes(q) || norm(li.dataset.series ?? "") === q;
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    if (count) count.textContent = String(shown);
+    if (empty) empty.hidden = shown !== 0;
+  };
+
+  input?.addEventListener("input", () => apply(input.value));
+  input?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && input.value) {
+      input.value = "";
+      apply("");
+      e.stopPropagation();
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-series]").forEach((button) => {
+    if (button.tagName !== "BUTTON") return;
+    button.addEventListener("click", () => {
+      if (!input) return;
+      input.value = button.dataset.series ?? "";
+      apply(input.value);
+      input.scrollIntoView({ block: "center" });
+    });
+  });
+</script>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .figure {
+    font-size: 96px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .total p.secondary {
+    margin-top: 16px;
+    max-width: 22rem;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .series-head {
+    padding-bottom: 12px;
+  }
+  .series ol {
+    display: grid;
+    gap: 2px;
+  }
+  .series-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 160px 1fr 32px;
+    gap: 16px;
+    align-items: center;
+    height: 36px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--r-control);
+    background: transparent;
+    color: var(--t2);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+  .series-row:hover {
+    background: var(--raised);
+    color: var(--t1);
+  }
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--raised);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--t3);
+  }
+  .fill.lead {
+    background: var(--accent);
+  }
+  .n {
+    text-align: right;
+    color: var(--t3);
+  }
+  .library {
+    margin-top: 48px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 20px;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(360px, 100%);
+    height: 40px;
+    padding: 0 8px 0 12px;
+    border-radius: var(--r-control);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    color: var(--t3);
+    transition: border-color var(--fast) var(--ease);
+  }
+  .search:focus-within {
+    border-color: rgba(232, 163, 61, 0.6);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--t1);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .search input::-webkit-search-cancel-button {
+    filter: invert(0.6);
+  }
+  .titles {
+    columns: 4 220px;
+    column-gap: 24px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--t2);
+  }
+  .titles li {
+    break-inside: avoid;
+    padding: 4px 0;
+  }
+  .titles li[hidden],
+  .titles:not(.expanded):not(.searching) li.extra {
+    display: none;
+  }
+  .more {
+    margin-top: 16px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--r-control);
+    border: 1px solid var(--line-strong);
+    background: var(--raised);
+    color: var(--t1);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease);
+  }
+  .more:hover {
+    background: #222735;
+  }
+  .empty {
+    padding: 8px 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .overview {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .figure {
+      font-size: 72px;
+    }
+  }
+  @media (max-width: 560px) {
+    .series-row {
+      grid-template-columns: 120px 1fr 28px;
+      gap: 12px;
+    }
+    .tools {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .search {
+      width: 100%;
+    }
+  }
+</style>
