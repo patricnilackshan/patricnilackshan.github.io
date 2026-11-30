@@ -23,8 +23,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   <div class="grid">
     {
-      rest.map((p) => (
-        <article class="slot">
+      rest.map((p, i) => (
+        <article class:list={["slot", { wide: rest.length % 2 === 1 && i === rest.length - 1 }]}>
           <a class="shot" href={p.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src={p.image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
           </a>
@@ -58,6 +58,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
   .slot:hover {
     border-color: var(--line-strong);
+  }
+  .wide {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 8px;
+  }
+  .wide .info {
+    padding: 20px 20px 16px 24px;
+    justify-content: center;
   }
   .featured {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -134,6 +143,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
   @media (max-width: 900px) {
     .featured,
+    .wide,
     .grid {
       grid-template-columns: 1fr;
     }

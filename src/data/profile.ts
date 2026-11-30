@@ -207,6 +207,18 @@ export const projects: Project[] = [
     href: "https://github.com/patricnilackshan/Windows-Password-Pentest",
     linkLabel: "View repository",
   },
+  {
+    slot: 6,
+    title: "Linux Dev Tweaks",
+    period: "Dec 2024 to Jan 2025",
+    stack: ["Shell", "Python", "Fedora", "Ubuntu"],
+    summary:
+      "Fixes and tools I collected while using Linux as my daily development machine. It includes a Python script that turns clipboard text into a QR code, a Bash script that adds missing places to GNOME Weather, and guides for signing NVIDIA drivers for Secure Boot on Fedora and running a full Ubuntu desktop in WSL2.",
+    image: "/images/projects/linux-dev-tweaks.svg",
+    imageAlt: "Folder tree of Linux Dev Tweaks with Fedora and Ubuntu tools",
+    href: "https://github.com/patricnilackshan/Linux-Dev-Tweaks",
+    linkLabel: "View repository",
+  },
 ];
 
 export const loadout: { group: string; items: string[] }[] = [
