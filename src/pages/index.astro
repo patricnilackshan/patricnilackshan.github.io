@@ -1,30 +1,351 @@
 ---
 import Base from "../layouts/Base.astro";
-import TopBar from "../components/TopBar.astro";
-import Hero from "../components/Hero.astro";
 import Career from "../components/Career.astro";
 import Achievements from "../components/Achievements.astro";
 import Projects from "../components/Projects.astro";
 import Games from "../components/Games.astro";
 import Loadout from "../components/Loadout.astro";
 import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
-import { person } from "../data/profile";
+import { person, stages, achievements, projects, loadout } from "../data/profile";
+import games from "../data/games.json";
+
+const tools = loadout.reduce((n, g) => n + g.items.length, 0);
+
+const screens = [
+  { id: "career", label: "Career", meta: `${stages.length} stages`, intro: "Where I have worked and studied, newest first", Body: Career },
+  { id: "achievements", label: "Achievements", meta: `${achievements.length} unlocked`, intro: "Awards, competitions and research", Body: Achievements },
+  { id: "projects", label: "Projects", meta: `${projects.length} saves`, intro: "Things I built or contributed to", Body: Projects },
+  { id: "games", label: "Game library", meta: `${games.length} completed`, intro: "Every game I have played to the end", Body: Games },
+  { id: "loadout", label: "Loadout", meta: `${tools} tools`, intro: "Languages, frameworks and tools I work with", Body: Loadout },
+  { id: "contact", label: "Contact", meta: "", intro: "", Body: Contact },
+];
 ---
 
 <Base
   title={`${person.name}, ${person.role}`}
   description="Customer Success Engineer at WSO2 working with API management, identity and security. Career, projects, achievements and a library of completed games."
 >
-  <TopBar />
-  <main id="main">
-    <Hero />
-    <Career />
-    <Achievements />
-    <Projects />
-    <Games />
-    <Loadout />
-    <Contact />
-  </main>
-  <Footer />
+  <div class="app">
+    <aside class="rail">
+      <header class="who">
+        <h1>{person.name}</h1>
+        <p class="role">{person.role}</p>
+        <p class="summary">{person.summary}</p>
+      </header>
+
+      <div class="menu" role="tablist" aria-orientation="vertical" aria-label="Main menu" data-menu>
+        {
+          screens.map((s, i) => (
+            <a
+              class="item"
+              role="tab"
+              id={`tab-${s.id}`}
+              href={`#${s.id}`}
+              aria-controls={`screen-${s.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              data-tab={s.id}
+            >
+              <span class="label">{s.label}</span>
+              {s.meta && <span class="meta mono">{s.meta}</span>}
+            </a>
+          ))
+        }
+      </div>
+
+      <footer class="rail-foot">
+        <p class="links">
+          {person.links.map((l) => <a href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
+          <a href={`mailto:${person.email}`}>Email</a>
+        </p>
+        <p class="prompts mono" data-prompts aria-hidden="true"></p>
+      </footer>
+    </aside>
+
+    <main id="main" class="stage">
+      {
+        screens.map((s, i) => (
+          <section
+            class="screen"
+            role="tabpanel"
+            id={`screen-${s.id}`}
+            aria-labelledby={`tab-${s.id}`}
+            tabindex="-1"
+            data-screen={s.id}
+            hidden={i !== 0}
+          >
+            <header class="screen-head">
+              <h2>{s.label}</h2>
+              {s.intro && <p class="secondary">{s.intro}</p>}
+            </header>
+            <s.Body />
+          </section>
+        ))
+      }
+    </main>
+  </div>
 </Base>
+
+<script>
+  import { startMenu } from "../scripts/menu";
+  startMenu();
+</script>
+
+<style>
+  .app {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    min-height: 100svh;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 32px 32px 40px;
+    border-right: 1px solid var(--line);
+    background: var(--bg-deep);
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+
+  .summary {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--t2);
+  }
+
+  .menu {
+    margin-top: 40px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 44px;
+    padding: 0 12px 0 16px;
+    border-radius: var(--r-control);
+    border: 1px solid transparent;
+    color: var(--t2);
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  .item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity var(--fast) var(--ease);
+  }
+
+  .label {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .meta {
+    color: var(--t3);
+  }
+
+  .item[aria-selected="true"] {
+    background: var(--raised);
+    border-color: var(--line);
+    color: var(--t1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .item[aria-selected="true"]::before {
+    opacity: 1;
+  }
+
+  :global(html[data-mode="screen"]) .item[aria-selected="true"] {
+    background: transparent;
+    border-color: var(--line);
+  }
+
+  :global(html[data-mode="screen"]) .item[aria-selected="true"]::before {
+    opacity: 0.5;
+  }
+
+  .item:focus-visible {
+    outline: none;
+    border-color: rgba(232, 163, 61, 0.6);
+  }
+
+  .rail-foot {
+    margin-top: auto;
+    padding-top: 24px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--t2);
+  }
+
+  .links a {
+    transition: color var(--fast) var(--ease);
+  }
+
+  .links a:hover {
+    color: var(--t1);
+  }
+
+  .prompts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    min-height: 20px;
+    color: var(--t3);
+  }
+
+  .prompts :global(span.p) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .prompts :global(.btn-a),
+  .prompts :global(.btn-b) {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--bg);
+  }
+
+  .prompts :global(.btn-a) {
+    background: var(--positive);
+  }
+
+  .prompts :global(.btn-b) {
+    background: #e5484d;
+  }
+
+  .stage {
+    padding: 40px 56px 64px;
+    min-width: 0;
+  }
+
+  .screen {
+    max-width: 960px;
+  }
+
+  .screen:focus {
+    outline: none;
+  }
+
+  :global(html.no-js) .screen[hidden] {
+    display: block;
+  }
+
+  :global(html.no-js) .screen + .screen {
+    margin-top: 96px;
+  }
+
+  .screen-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    min-height: 44px;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .screen-head h2 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .screen-head p {
+    font-size: 15px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .screen:not([hidden]) {
+      animation: rise 300ms var(--ease) both;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .app {
+      display: block;
+    }
+    .rail {
+      position: static;
+      height: auto;
+      padding: 32px 20px 0;
+      border-right: 0;
+      background: var(--bg);
+    }
+    .menu {
+      margin: 24px -20px 0;
+      padding: 0 20px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+    .item {
+      flex: none;
+      height: 36px;
+      padding: 0 12px;
+    }
+    .item::before {
+      display: none;
+    }
+    .meta {
+      display: none;
+    }
+    .rail-foot {
+      display: none;
+    }
+    .stage {
+      padding: 24px 20px 48px;
+    }
+    .screen-head h2 {
+      font-size: 24px;
+    }
+  }
+</style>

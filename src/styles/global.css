@@ -164,44 +164,6 @@ ol {
   top: 16px;
 }
 
-.section {
-  padding: 96px 0 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-head h2 {
-  font-size: 28px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.section-head .meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--t3);
-  transition: color var(--fast) var(--ease);
-}
-
-.back:hover {
-  color: var(--t1);
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -245,18 +207,6 @@ ol {
 
 .btn-secondary:hover {
   background: #222735;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise var(--enter) var(--ease) both;
-  }
-  .rise-2 {
-    animation-delay: 60ms;
-  }
-  .rise-3 {
-    animation-delay: 120ms;
-  }
 }
 
 @keyframes rise {

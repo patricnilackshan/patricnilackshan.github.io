@@ -1,11 +1,11 @@
 ---
 import { stages } from "../data/profile";
-import SectionHead from "./SectionHead.astro";
+import CareerMap from "./CareerMap.astro";
 const ordered = [...stages].reverse();
 ---
 
-<section id="career" class="section wrap" aria-labelledby="career-title">
-  <SectionHead id="career" title="Career" hotkey={1} meta={`${stages.length} stages`} />
+<div class="screen-body">
+  <CareerMap />
   <ol class="log">
     {
       ordered.map((s) => (
@@ -26,15 +26,16 @@ const ordered = [...stages].reverse();
       ))
     }
   </ol>
-</section>
+</div>
 
 <style>
   .log {
     display: grid;
+    margin-top: 40px;
   }
   .entry {
     display: grid;
-    grid-template-columns: 24px 160px 1fr;
+    grid-template-columns: 24px 152px 1fr;
     gap: 0 24px;
     padding-bottom: 40px;
     scroll-margin-top: 32px;

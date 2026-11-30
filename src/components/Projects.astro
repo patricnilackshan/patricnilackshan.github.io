@@ -1,14 +1,12 @@
 ---
 import { projects } from "../data/profile";
-import SectionHead from "./SectionHead.astro";
 import Icon from "./Icon.astro";
 
 const [first, ...rest] = projects;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<section id="projects" class="section wrap" aria-labelledby="projects-title">
-  <SectionHead id="projects" title="Projects" hotkey={3} meta={`${projects.length} save slots`} />
+<div class="screen-body">
 
   <article class="slot featured">
     <a class="shot" href={first.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
@@ -47,7 +45,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       ))
     }
   </div>
-</section>
+</div>
 
 <style>
   .slot {

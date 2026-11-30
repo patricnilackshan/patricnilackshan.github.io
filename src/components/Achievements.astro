@@ -1,11 +1,9 @@
 ---
 import { achievements } from "../data/profile";
-import SectionHead from "./SectionHead.astro";
 import Icon from "./Icon.astro";
 ---
 
-<section id="achievements" class="section wrap" aria-labelledby="achievements-title">
-  <SectionHead id="achievements" title="Achievements" hotkey={2} meta={`${achievements.length} unlocked`} />
+<div class="screen-body">
   <ul class="grid">
     {
       achievements.map((a, i) => {
@@ -30,7 +28,7 @@ import Icon from "./Icon.astro";
       })
     }
   </ul>
-</section>
+</div>
 
 <style>
   .grid {

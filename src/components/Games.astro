@@ -1,6 +1,5 @@
 ---
 import games from "../data/games.json";
-import SectionHead from "./SectionHead.astro";
 import Icon from "./Icon.astro";
 
 type Game = { title: string; series: string | null };
@@ -13,8 +12,7 @@ const max = top[0]?.[1] ?? 1;
 const PREVIEW = 48;
 ---
 
-<section id="games" class="section wrap" aria-labelledby="games-title">
-  <SectionHead id="games" title="Game library" hotkey={4} meta="Every game I have finished" />
+<div class="screen-body">
 
   <div class="overview">
     <div class="total">
@@ -58,7 +56,7 @@ const PREVIEW = 48;
     <p class="empty secondary" data-empty hidden>No games match that search</p>
     <button type="button" class="more" data-more aria-expanded="false">Show all {list.length}</button>
   </div>
-</section>
+</div>
 
 <script>
   const input = document.getElementById("game-search") as HTMLInputElement | null;
@@ -132,7 +130,7 @@ const PREVIEW = 48;
     line-height: 24px;
   }
   .series-head {
-    padding-bottom: 12px;
+    padding: 0 8px 12px;
   }
   .series ol {
     display: grid;

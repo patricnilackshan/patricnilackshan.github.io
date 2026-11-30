@@ -1,11 +1,9 @@
 ---
 import { person } from "../data/profile";
-import SectionHead from "./SectionHead.astro";
 import Icon from "./Icon.astro";
 ---
 
-<section id="contact" class="section wrap" aria-labelledby="contact-title">
-  <SectionHead id="contact" title="Contact" hotkey={6} />
+<div class="screen-body">
   <div class="card">
     <div>
       <p class="lead">Email is the quickest way to reach me</p>
@@ -16,7 +14,8 @@ import Icon from "./Icon.astro";
       {person.links.map((l) => <a class="btn btn-secondary" href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
     </div>
   </div>
-</section>
+  <p class="source mono muted">This site is built with Astro. <a href="https://github.com/patricnilackshan/patricnilackshan.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div>
 
 <style>
   .card {
@@ -42,6 +41,16 @@ import Icon from "./Icon.astro";
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+  .source {
+    margin-top: 24px;
+  }
+  .source a {
+    color: var(--t2);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .source a:hover {
+    color: var(--t1);
   }
   @media (max-width: 860px) {
     .card {

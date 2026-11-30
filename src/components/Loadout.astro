@@ -1,10 +1,8 @@
 ---
 import { loadout, certifications } from "../data/profile";
-import SectionHead from "./SectionHead.astro";
 ---
 
-<section id="loadout" class="section wrap" aria-labelledby="loadout-title">
-  <SectionHead id="loadout" title="Loadout" hotkey={5} meta="Tools I use" />
+<div class="screen-body">
   <dl class="groups">
     {
       loadout.map((g) => (
@@ -23,7 +21,7 @@ import SectionHead from "./SectionHead.astro";
     <span class="mono muted">Certifications</span>
     <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
   </div>
-</section>
+</div>
 
 <style>
   .groups {
